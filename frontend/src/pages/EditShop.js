@@ -75,7 +75,7 @@ function EditShop({ shop, onClose, onUpdated }) {
       setMessage("");
 
       const response = await fetch(
-        `http://localhost:8080/api/shops/${shop.shopId}`,
+        `https://salebuy-z53f.onrender.com/api/shops/${shop.shopId}`,
         {
           method: "PUT",
           headers: {

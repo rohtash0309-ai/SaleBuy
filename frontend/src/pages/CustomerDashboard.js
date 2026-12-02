@@ -31,7 +31,7 @@ const [notificationLoading, setNotificationLoading] = useState(false);
 
   try {
     const response = await fetch(
-      `http://localhost:8080/api/cart/${userId}`
+      `https://salebuy-z53f.onrender.com/api/cart/${userId}`
     );
 
     if (!response.ok) return;
@@ -61,7 +61,7 @@ const loadNotifications = useCallback(async () => {
 
   try {
     const response = await fetch(
-      `http://localhost:8080/api/notifications/${userId}`
+      `https://salebuy-z53f.onrender.com/api/notifications/${userId}`
     );
 
     if (!response.ok) {
@@ -87,7 +87,7 @@ const unreadCount = notifications.filter(
 const markNotificationAsRead = async (notificationId) => {
   try {
     const response = await fetch(
-      `http://localhost:8080/api/notifications/${notificationId}/read`,
+      `https://salebuy-z53f.onrender.com/api/notifications/${notificationId}/read`,
       { method: "PUT" }
     );
 
@@ -145,7 +145,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/products/filter?${params.toString()}`
+        `https://salebuy-z53f.onrender.com/api/products/filter?${params.toString()}`
       );
 
       if (!response.ok) {
@@ -185,7 +185,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/cart/add?userId=${userId}&productId=${productId}&quantity=1`,
+        `https://salebuy-z53f.onrender.com/api/cart/add?userId=${userId}&productId=${productId}&quantity=1`,
         { method: "POST" }
       );
 
@@ -211,7 +211,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/wishlist/add?userId=${userId}&productId=${productId}`,
+        `https://salebuy-z53f.onrender.com/api/wishlist/add?userId=${userId}&productId=${productId}`,
         { method: "POST" }
       );
 
@@ -269,7 +269,7 @@ useEffect(() => {
     setProducts([]);
 
     fetch(
-      `http://localhost:8080/api/products/filter?${params.toString()}`
+      `https://salebuy-z53f.onrender.com/api/products/filter?${params.toString()}`
     )
       .then((response) => {
         if (!response.ok) {

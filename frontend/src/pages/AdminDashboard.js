@@ -13,7 +13,7 @@ import {
   ResponsiveContainer
 } from "recharts";
 
-const API = "http://localhost:8080";
+const API = "https://salebuy-z53f.onrender.com";
 
 function AdminDashboard() {
   const [user, setUser] = useState(null);

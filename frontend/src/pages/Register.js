@@ -21,8 +21,8 @@ function Register() {
       // Select registration API according to role
       const registerUrl =
         role === "DELIVERY_PARTNER"
-          ? "http://localhost:8080/api/users/delivery-register"
-          : "http://localhost:8080/api/users";
+          ? "https://salebuy-z53f.onrender.com/api/users/delivery-register"
+          : "https://salebuy-z53f.onrender.com/api/users";
 
       const response = await fetch(registerUrl, {
         method: "POST",

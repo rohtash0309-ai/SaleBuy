@@ -21,7 +21,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl: require("leaflet/dist/images/marker-shadow.png")
 });
 
-const API = "http://localhost:8080";
+const API = "https://salebuy-z53f.onrender.com";
 
 const steps = [
   { key: "PLACED", title: "Order Placed", description: "Your order has been received." },

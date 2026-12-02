@@ -131,7 +131,7 @@ function CreateShop() {
     try {
 
       const response = await fetch(
-        `http://localhost:8080/api/shops?sellerId=${sellerId}`,
+        `https://salebuy-z53f.onrender.com/api/shops?sellerId=${sellerId}`,
         {
           method: "POST",
           headers: {

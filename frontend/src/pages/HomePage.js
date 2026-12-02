@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import "./HomePage.css";
 
-const API = "http://localhost:8080";
+const API = "https://salebuy-z53f.onrender.com";
 
 const categories = [
   ["📱", "Electronics"],

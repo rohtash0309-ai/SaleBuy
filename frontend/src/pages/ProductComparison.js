@@ -20,7 +20,7 @@ function ProductComparison() {
       }
 
       const response = await fetch(
-        "http://localhost:8080/api/products/filter"
+        "https://salebuy-z53f.onrender.com/api/products/filter"
       );
 
       if (!response.ok) {

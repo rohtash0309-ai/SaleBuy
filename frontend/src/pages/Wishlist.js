@@ -18,7 +18,7 @@ function Wishlist() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/wishlist/${user.id}`
+        `https://salebuy-z53f.onrender.com/api/wishlist/${user.id}`
       );
 
       if (!response.ok) throw new Error("Unable to load wishlist");
@@ -39,7 +39,7 @@ function Wishlist() {
   const removeFromWishlist = async (productId) => {
     try {
       const response = await fetch(
-        `http://localhost:8080/api/wishlist/remove?userId=${user.id}&productId=${productId}`,
+        `https://salebuy-z53f.onrender.com/api/wishlist/remove?userId=${user.id}&productId=${productId}`,
         { method: "DELETE" }
       );
 
@@ -63,7 +63,7 @@ function Wishlist() {
   const moveToCart = async (productId) => {
     try {
       const response = await fetch(
-        `http://localhost:8080/api/cart/add?userId=${user.id}&productId=${productId}&quantity=1`,
+        `https://salebuy-z53f.onrender.com/api/cart/add?userId=${user.id}&productId=${productId}&quantity=1`,
         { method: "POST" }
       );
 

@@ -19,7 +19,7 @@ function Profile() {
       return;
     }
 
-    fetch(`http://localhost:8080/api/users/${userId}`)
+    fetch(`https://salebuy-z53f.onrender.com/api/users/${userId}`)
       .then((response) => {
 
         if (!response.ok) {

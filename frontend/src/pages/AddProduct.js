@@ -31,7 +31,7 @@ function AddProduct() {
       return;
     }
 
-    fetch(`http://localhost:8080/api/shops/seller/${sellerId}`)
+    fetch(`https://salebuy-z53f.onrender.com/api/shops/seller/${sellerId}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Seller shop not found.");
@@ -116,7 +116,7 @@ function AddProduct() {
       };
 
       const response = await fetch(
-        `http://localhost:8080/api/products/shop/${encodeURIComponent(shop.shopId)}`,
+        `https://salebuy-z53f.onrender.com/api/products/shop/${encodeURIComponent(shop.shopId)}`,
         {
           method: "POST",
           headers: {
@@ -139,7 +139,7 @@ function AddProduct() {
         formData.append("file", imageFile);
 
         const uploadResponse = await fetch(
-          `http://localhost:8080/api/products/${savedProduct.id}/upload-image`,
+          `https://salebuy-z53f.onrender.com/api/products/${savedProduct.id}/upload-image`,
           {
             method: "POST",
             headers: {

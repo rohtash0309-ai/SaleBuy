@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./SellerOrders.css";
 
-const API = "http://localhost:8080";
+const API = "https://salebuy-z53f.onrender.com";
 
 function SellerOrders() {
   const [orders, setOrders] = useState([]);

@@ -81,3 +81,5 @@ build/
 # =========================
 .DS_Store
 Thumbs.db
+
+tidb-ca.pem

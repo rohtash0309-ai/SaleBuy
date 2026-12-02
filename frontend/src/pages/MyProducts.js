@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import "./MyProducts.css";
 import EditProduct from "./EditProduct";
 
-const API = "http://localhost:8080";
+const API = "https://salebuy-z53f.onrender.com";
 
 function MyProducts() {
   const [products, setProducts] = useState([]);

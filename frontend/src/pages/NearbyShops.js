@@ -231,7 +231,7 @@ useEffect(() => {
       try {
 
         const url =
-          `http://localhost:8080/api/shops/nearby` +
+          `https://salebuy-z53f.onrender.com/api/shops/nearby` +
           `?latitude=${location[0]}` +
           `&longitude=${location[1]}` +
           `&radius=${radius}`;

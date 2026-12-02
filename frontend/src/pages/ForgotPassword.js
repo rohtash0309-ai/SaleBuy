@@ -18,7 +18,7 @@ function ForgotPassword() {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/users/forgot-password",
+        "https://salebuy-z53f.onrender.com/api/users/forgot-password",
         {
           method: "POST",
           headers: {
@@ -51,7 +51,7 @@ function ForgotPassword() {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/users/reset-password",
+        "https://salebuy-z53f.onrender.com/api/users/reset-password",
         {
           method: "POST",
           headers: {

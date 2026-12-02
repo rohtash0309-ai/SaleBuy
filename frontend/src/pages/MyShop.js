@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./MyShop.css";
 
-const API = "http://localhost:8080";
+const API = "https://salebuy-z53f.onrender.com";
 
 function MyShop() {
   const [shop, setShop] = useState(null);

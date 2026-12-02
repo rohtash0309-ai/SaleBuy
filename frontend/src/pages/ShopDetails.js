@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./ShopDetails.css";
 
-const API = "http://localhost:8080";
+const API = "https://salebuy-z53f.onrender.com";
 
 const fallbackImage =
   "data:image/svg+xml;charset=UTF-8," +

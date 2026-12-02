@@ -62,7 +62,7 @@ function EditProduct({ product, onClose, onSave }) {
       setMessage("");
 
       const response = await fetch(
-        `http://localhost:8080/api/products/${product.id}`,
+        `https://salebuy-z53f.onrender.com/api/products/${product.id}`,
         {
           method: "PUT",
         headers: {
