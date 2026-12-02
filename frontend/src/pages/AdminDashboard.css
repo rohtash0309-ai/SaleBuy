@@ -1,0 +1,877 @@
+
+/* =========================================
+   SALEBUY ADMIN DASHBOARD
+   Dark Navy Theme
+========================================= */
+
+/* Global */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #080d18;
+  color: #f8fafc;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.admin-page {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #080d18;
+  overflow: visible;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.admin-sidebar {
+  width: 310px;
+  min-width: 310px;
+  min-height: 100vh;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  background: #111827;
+  border-right: 1px solid #263449;
+  padding: 35px 22px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.admin-sidebar h2 {
+  color: #60a5fa;
+  font-size: 34px;
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+
+.admin-sidebar p {
+  color: #94a3b8;
+  letter-spacing: 3px;
+  font-size: 14px;
+  margin: 0 0 45px;
+}
+
+.admin-sidebar a,
+.admin-sidebar button {
+  display: block;
+  width: 100%;
+  padding: 16px 19px;
+  margin-bottom: 12px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: #cbd5e1;
+  text-align: left;
+  text-decoration: none;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-sidebar a:hover,
+.admin-sidebar button:hover {
+  background: #1e3a5f;
+  color: #ffffff;
+}
+
+.admin-sidebar a.active,
+.admin-sidebar button.active {
+  background: #1e3a5f;
+  color: #ffffff;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 40px 44px;
+  overflow: visible;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 38px;
+}
+
+.admin-header h1 {
+  color: #f8fafc;
+  font-size: 36px;
+  margin: 0 0 10px;
+}
+
+.admin-header p {
+  color: #94a3b8;
+  font-size: 18px;
+  margin: 0;
+}
+
+.admin-header span,
+.admin-badge {
+  background: #1e3a5f;
+  color: #60a5fa;
+  padding: 13px 24px;
+  border-radius: 30px;
+  font-weight: 700;
+}
+
+/* =========================================
+   WELCOME SECTION
+========================================= */
+
+.admin-welcome {
+  background: linear-gradient(120deg, #172554, #1e3a5f);
+  border: 1px solid #31558a;
+  border-radius: 18px;
+  padding: 34px;
+  margin-bottom: 35px;
+}
+
+.admin-welcome h2 {
+  color: #ffffff;
+  font-size: 30px;
+  margin: 0 0 12px;
+}
+
+.admin-welcome p {
+  color: #bfdbfe;
+  font-size: 20px;
+  margin: 0;
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  margin-bottom: 45px;
+}
+
+.admin-card {
+  background: #111827;
+  border: 1px solid #263449;
+  border-radius: 16px;
+  padding: 28px 30px;
+  min-height: 145px;
+}
+
+.admin-card h3 {
+  color: #94a3b8;
+  font-size: 17px;
+  margin: 0 0 20px;
+}
+
+.admin-card h2,
+.admin-card p {
+  color: #60a5fa;
+  font-size: 36px;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* =========================================
+   COMMON SECTION STYLING
+========================================= */
+
+.admin-users-section,
+.admin-products-section {
+  width: 100%;
+  background: #111827;
+  border: 1px solid #263449;
+  border-radius: 18px;
+  padding: 30px;
+  margin-bottom: 22px;
+}
+
+.admin-users-section h2,
+.admin-products-section h2 {
+  color: #f1f5f9;
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.admin-users-section p,
+.admin-products-section p {
+  color: #94a3b8;
+  font-size: 16px;
+}
+
+/* =========================================
+   USER MANAGEMENT
+   Approximately 10 rows visible
+========================================= */
+
+#users {
+  min-height: 0;
+  scroll-margin-top: 20px;
+}
+
+/* Search input */
+.admin-users-section input,
+#users input {
+  width: 100%;
+  max-width: 450px;
+  padding: 14px 17px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+  margin: 12px 0 20px;
+}
+
+.admin-users-section input:focus,
+#users input:focus {
+  border-color: #60a5fa;
+}
+
+.admin-users-section input::placeholder,
+#users input::placeholder {
+  color: #94a3b8;
+}
+
+/* User table scroll area */
+.admin-users-section .admin-table-wrapper,
+#users .admin-table-wrapper {
+  width: 100%;
+  max-height: 590px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+/* =========================================
+   TABLE DESIGN
+========================================= */
+
+.admin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-users-table,
+.admin-products-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  color: #e2e8f0;
+  text-align: left;
+}
+
+.admin-users-table th,
+.admin-products-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #1e293b;
+  color: #60a5fa;
+  padding: 17px 15px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-users-table td,
+.admin-products-table td {
+  padding: 16px 15px;
+  border-bottom: 1px solid #263449;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.admin-users-table tbody tr:hover,
+.admin-products-table tbody tr:hover {
+  background: #1a2638;
+}
+
+.admin-users-table select,
+.admin-products-table select {
+  padding: 10px 12px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #60a5fa;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* =========================================
+   PRODUCT MONITORING
+========================================= */
+
+#products {
+  min-height: 0;
+  scroll-margin-top: 20px;
+}
+
+.admin-products-section .admin-table-wrapper,
+#products .admin-table-wrapper {
+  max-height: 500px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+.admin-products-table img {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #1e293b;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.admin-main button {
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-users-table button,
+.admin-products-table button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-users-table button:hover,
+.admin-products-table button:hover {
+  opacity: 0.85;
+}
+
+.admin-users-table button {
+  background: #991b1b;
+}
+
+.admin-products-table button {
+  background: #2563eb;
+}
+
+/* Refresh button */
+.admin-main button.refresh-btn {
+  background: #2563eb;
+  color: #ffffff;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+/* =========================================
+   SCROLLBARS
+========================================= */
+
+.admin-users-section .admin-table-wrapper::-webkit-scrollbar,
+.admin-products-section .admin-table-wrapper::-webkit-scrollbar,
+.admin-sidebar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.admin-users-section .admin-table-wrapper::-webkit-scrollbar-thumb,
+.admin-products-section .admin-table-wrapper::-webkit-scrollbar-thumb,
+.admin-sidebar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+.admin-users-section .admin-table-wrapper::-webkit-scrollbar-track,
+.admin-products-section .admin-table-wrapper::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+/* =========================================
+   ERROR AND LOADING MESSAGES
+========================================= */
+
+.admin-error {
+  color: #f87171;
+  background: #450a0a;
+  border: 1px solid #991b1b;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.admin-loading {
+  color: #60a5fa;
+  padding: 20px;
+  text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-main {
+    padding: 28px;
+  }
+
+  .admin-sidebar {
+    width: 240px;
+    min-width: 240px;
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-page {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    min-height: auto;
+    position: relative;
+    padding: 20px;
+  }
+
+  .admin-sidebar p {
+    margin-bottom: 20px;
+  }
+
+  .admin-main {
+    padding: 20px;
+  }
+
+  .admin-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-header h1 {
+    font-size: 28px;
+  }
+
+  .admin-welcome {
+    padding: 22px;
+  }
+
+  .admin-welcome h2 {
+    font-size: 23px;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .admin-users-section,
+  .admin-products-section {
+    padding: 18px;
+  }
+
+  .admin-users-section .admin-table-wrapper,
+  #users .admin-table-wrapper {
+    max-height: 500px;
+  }
+}
+
+
+/* =====================================
+   ADMIN ORDER MANAGEMENT
+===================================== */
+
+.admin-orders-table {
+  min-width: 950px;
+}
+
+.admin-order-status {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #334155;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-order-status.placed {
+  background: #422006;
+  color: #fbbf24;
+}
+
+.admin-order-status.confirmed {
+  background: #172554;
+  color: #60a5fa;
+}
+
+.admin-order-status.shipped {
+  background: #312e81;
+  color: #a5b4fc;
+}
+
+.admin-order-status.delivered {
+  background: #064e3b;
+  color: #6ee7b7;
+}
+
+.admin-order-status.cancelled {
+  background: #450a0a;
+  color: #fca5a5;
+}
+
+.admin-view-order-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+.admin-view-order-btn:hover {
+  background: #1d4ed8;
+}
+
+.admin-order-details {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+.admin-order-details h3 {
+  color: #60a5fa;
+  font-size: 23px;
+}
+
+.admin-order-details h4 {
+  color: #f8fafc;
+  margin-top: 25px;
+}
+
+.admin-order-details p {
+  color: #cbd5e1;
+  margin: 12px 0;
+}
+
+.admin-order-details strong {
+  color: #ffffff;
+}
+
+.admin-order-details button {
+  margin-top: 20px;
+}
+
+
+/* ADMIN ORDER STATUS UPDATE */
+
+.admin-order-select {
+  background: #1e293b;
+  color: #60a5fa;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  min-width: 130px;
+}
+
+.admin-order-select:focus {
+  border-color: #60a5fa;
+}
+
+.admin-order-select option {
+  background: #111827;
+  color: white;
+}
+
+.admin-orders-table {
+  min-width: 1150px;
+}
+
+
+/* =====================================
+   ADMIN COUPON MANAGEMENT
+===================================== */
+
+.admin-coupon-form {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 25px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-coupon-form h3 {
+  grid-column: 1 / -1;
+  color: #60a5fa;
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+
+.admin-coupon-form input,
+.admin-coupon-form select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  background: #1e293b;
+  color: white;
+  border: 1px solid #334155;
+  outline: none;
+}
+
+.admin-coupon-form input:focus,
+.admin-coupon-form select:focus {
+  border-color: #60a5fa;
+}
+
+.admin-coupon-form label {
+  color: #94a3b8;
+  align-self: center;
+}
+
+.admin-create-coupon-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-create-coupon-btn:hover {
+  background: #1d4ed8;
+}
+
+.admin-coupon-table {
+  min-width: 900px;
+}
+
+/* COUPON ACTION BUTTONS */
+
+.admin-coupon-table td button {
+  margin: 4px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+  .admin-coupon-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-coupon-form h3 {
+    grid-column: auto;
+  }
+}
+
+
+/* MONTHLY SALES ANALYTICS CHART */
+.admin-chart-container {
+  width: 100%;
+  min-height: 350px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+/* ANALYTICS SUMMARY CARDS */
+.admin-analytics-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.admin-analytics-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 24px;
+  transition: transform 0.2s ease;
+}
+
+.admin-analytics-card:hover {
+  transform: translateY(-4px);
+}
+
+.admin-analytics-card h3 {
+  color: #94a3b8;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.admin-analytics-card h2 {
+  color: #ffffff;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.admin-analytics-card p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .admin-analytics-summary {
+    grid-template-columns: 1fr;
+  }
+}
+/* ORDER STATUS ANALYTICS */
+#order-analytics {
+  margin-top: 30px;
+}
+
+#order-analytics .admin-section-header {
+  margin-bottom: 20px;
+}
+
+/* SELLER MANAGEMENT */
+#sellers {
+  margin-top: 30px;
+}
+
+#sellers .admin-section-header {
+  margin-bottom: 20px;
+}
+
+#sellers .admin-table-container {
+  margin-top: 20px;
+}
+
+#sellers .admin-status-active {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.12);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+#sellers .admin-status-inactive {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+#sellers .admin-action-btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+/* SELLER TABLE SPACING */
+#sellers .admin-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+#sellers .admin-table th,
+#sellers .admin-table td {
+  padding: 14px 18px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+#sellers .admin-table th {
+  color: #60a5fa;
+  background: #1e293b;
+}
+
+#sellers .admin-table td {
+  color: #e2e8f0;
+  background: #172033;
+}
+
+#sellers .admin-table-container {
+  overflow-x: auto;
+}
+
+
+/* SHOP MANAGEMENT TABLE FIX */
+#shops .admin-table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+#shops .admin-table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+#shops .admin-table th,
+#shops .admin-table td {
+  padding: 14px 12px;
+  white-space: nowrap;
+  border-bottom: 1px solid #263449;
+}
+
+#shops .admin-table th {
+  color: #93b4d8;
+  font-weight: 600;
+}
+
+#shops .admin-table td {
+  color: #e2e8f0;
+}
+
+#shops .admin-table tbody tr:hover {
+  background: #1e293b;
+}
+
+#shops .admin-table .admin-action-btn {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}

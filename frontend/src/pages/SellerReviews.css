@@ -1,0 +1,187 @@
+
+.seller-reviews-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  padding-bottom: 40px;
+  color: #1f2937;
+}
+
+.seller-reviews-header {
+  background: #ffffff;
+  padding: 25px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.seller-reviews-header h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.seller-reviews-header p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.seller-reviews-header button,
+.seller-reply-footer button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.seller-reviews-header button:hover,
+.seller-reply-footer button:hover {
+  background: #1d4ed8;
+}
+
+.seller-reviews-content {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.seller-reviews-summary {
+  margin-bottom: 22px;
+}
+
+.seller-reviews-summary h2 {
+  margin-bottom: 5px;
+}
+
+.seller-reviews-summary p {
+  color: #6b7280;
+  margin-top: 0;
+}
+
+.seller-review-card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.seller-review-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.seller-review-top h3 {
+  margin: 0 0 6px;
+}
+
+.seller-review-top span,
+.seller-review-date {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.seller-review-stars {
+  color: #f59e0b;
+  font-size: 21px;
+  margin: 15px 0 10px;
+}
+
+.seller-review-stars span {
+  color: #6b7280;
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+.seller-review-comment {
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.seller-existing-reply {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  padding: 14px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.seller-existing-reply p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.seller-existing-reply small {
+  color: #6b7280;
+}
+
+.seller-reply-section label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.seller-reply-section textarea {
+  width: 100%;
+  min-height: 95px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.seller-reply-section textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.seller-reply-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.seller-reply-footer small {
+  color: #6b7280;
+}
+
+.seller-reply-footer button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.seller-reviews-empty,
+.seller-reviews-error {
+  background: white;
+  padding: 30px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.seller-reviews-error {
+  color: #dc2626;
+}
+
+@media (max-width: 600px) {
+  .seller-reviews-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .seller-review-top {
+    flex-direction: column;
+  }
+
+  .seller-review-card {
+    padding: 17px;
+  }
+}

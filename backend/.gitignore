@@ -1,0 +1,83 @@
+
+# =========================
+# REACT FRONTEND
+# =========================
+frontend/node_modules/
+frontend/build/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# =========================
+# SPRING BOOT BACKEND
+# =========================
+backend/target/
+backend/target_old2/
+backend/uploads/
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# =========================
+# ENVIRONMENT AND SECRETS
+# =========================
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+
+# =========================
+# JAVA / MAVEN
+# =========================
+*.class
+*.log
+
+# =========================
+# ECLIPSE / STS
+# =========================
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# =========================
+# INTELLIJ
+# =========================
+.idea
+*.iws
+*.iml
+*.ipr
+
+# =========================
+# NETBEANS
+# =========================
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# =========================
+# VS CODE
+# =========================
+.vscode/
+
+# =========================
+# OPERATING SYSTEM
+# =========================
+.DS_Store
+Thumbs.db
